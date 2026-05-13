@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Belanja - Warung SMK Yadika</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🛒 Warung SMK Yadika</h2>
+        <button id="toggleMode">🌙 Mode Malam</button>
+
+        <form id="formBelanja">
+            <label for="nama">Nama Pelanggan:</label>
+            <input type="text" id="nama" required>
+
+            <label for="jmlPulpen">Jumlah Pulpen (Rp 2.500):</label>
+            <input type="number" id="jmlPulpen" value="0" min="0">
+
+            <label for="jmlBukuTulis">Jumlah Buku Tulis (Rp 4.000):</label>
+            <input type="number" id="jmlBukuTulis" value="0" min="0">
+
+            <label for="jmlGorengan">Jumlah Gorengan (Rp 1.500):</label>
+            <input type="number" id="jmlGorengan" value="0" min="0">
+
+            <label for="metode">Metode Pembayaran:</label>
+            <select id="metode">
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer">Transfer Bank</option>
+            </select>
+
+            <div id="qrisContainer" style="text-align: center;">
+                <img id="qrisImg" src="https://api.qrserver.com/v1/create-qr-code/?data=WarungSMKGemas&size=150x150" alt="QRIS Code" style="display:none; margin-top:10px; border: 1px solid #ccc;">
+            </div>
+
+            <label for="uangPelanggan">Uang Pelanggan:</label>
+            <input type="number" id="uangPelanggan" placeholder="Masukkan jumlah uang" min="0">
+
+            <div class="button-group" style="margin-top: 20px;">
+                <button type="submit">🧾 Buat Struk</button> 
+                <button type="button" id="resetBtn">🔄 Reset Form</button>
+            </div>
+        </form>
+
+        <div id="output" style="margin-top: 20px;"></div>
+
+        <div class="action-buttons" style="margin-top: 15px;">
+            <button id="printBtn" style="display:none;">🖨️ Cetak Struk</button>
+            <button id="saveBtn" style="display:none;">💾 Simpan Struk (.txt)</button>
+            <button id="laporanBtn">📈 Lihat Laporan Penjualan</button>
+        </div>
+    </div>
+
+    <script src="ngen.js"></script> 
+</body>
+</html>
